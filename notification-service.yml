@@ -1,0 +1,16 @@
+server:
+  port: 6060
+  servlet:
+    context-path: /notification
+
+spring:
+  application:
+    name: notification-service
+
+  data:
+    mongodb:
+      uri: ${MONGO_URI:mongodb://localhost:27017/booking}
+
+task:
+  execution:
+    thread-name-prefix: notification-exec-

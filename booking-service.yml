@@ -1,0 +1,16 @@
+server:
+  port: 7070
+  servlet:
+    context-path: /booking
+
+spring:
+  application:
+    name: booking-service
+
+  data:
+    mongodb:
+      uri: ${MONGO_URI:mongodb://localhost:27017/booking}
+
+task:
+  execution:
+    thread-name-prefix: booking-exec-

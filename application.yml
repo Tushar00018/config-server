@@ -1,0 +1,101 @@
+server:
+  shutdown: graceful
+  servlet:
+    session:
+      timeout: 30m
+  compression:
+    enabled: true
+    min-response-size: 2048
+    mime-types:
+      - text/html
+      - application/json
+      - application/xml
+      - text/plain
+
+  tomcat:
+    threads:
+      max: 200
+      min-spare: 20
+    connection-timeout: 5000
+
+lifecycle:
+  timeout-per-shutdown-phase: 20s
+
+# Thread Pool Tuning
+spring:
+  task:
+    execution:
+      pool:
+        core-size: 10
+        max-size: 50
+        queue-capacity: 200
+
+  data:
+    mongodb:
+      auto-index-creation: true
+      connection-timeout: 5000
+      socket-timeout: 10000
+
+# Jackson Serialization
+jackson:
+  serialization:
+    write-dates-as-timestamps: false
+
+# Eureka
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: ${EUREKA_SERVER:http://localhost:8761/eureka/}
+    registry-fetch-interval-seconds: 20
+  instance:
+    prefer-ip-address: true
+    lease-renewal-interval-in-seconds: 20
+    lease-expiration-duration-in-seconds: 40
+
+# Actuator
+management:
+  endpoints:
+    web:
+      base-path: /actuator
+      exposure:
+        include: health, info, metrics
+  endpoint:
+    health:
+      show-details: WHEN_AUTHORIZED
+      show-components: ALWAYS
+  info:
+    env:
+      enabled: true
+    java:
+      enabled: true
+    build:
+      enabled: true
+
+  metrics:
+    enable:
+      all: true
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+      percentiles:
+        http.server.requests: [0.5, 0.95, 0.99]
+
+  tracing:
+    sampling:
+      probability: 1.0
+
+# Logging
+logging:
+  level:
+    root: INFO
+    org.springframework.web: INFO
+    org.mongodb.driver: WARN
+  pattern:
+    console: '{"timestamp":"%d{yyyy-MM-dd HH:mm:ss}","level":"%p","thread":"%t","logger":"%c","message":"%m"}%n'
+
+# CORS
+cors:
+  allowed-origins: "*"
+  allowed-methods: GET,POST,PUT,DELETE
