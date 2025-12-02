@@ -1,11 +1,11 @@
 server:
-  shutdown: graceful
+  shutdown: graceful  #uses graceful shutdown
   servlet:
     session:
-      timeout: 30m
+      timeout: 30m   #clears the session after 30m from when the user stop interactions
   compression:
     enabled: true
-    min-response-size: 2048
+    min-response-size: 2048   #compress the response when the response size is more than 2048B for following responses
     mime-types:
       - text/html
       - application/json
@@ -14,45 +14,45 @@ server:
 
   tomcat:
     threads:
-      max: 200
-      min-spare: 20
+      max: 200        #max number of threads for the service can be used to handle the requests
+      min-spare: 20   #min number of thread for the service
     connection-timeout: 5000
 
 lifecycle:
-  timeout-per-shutdown-phase: 20s
+  timeout-per-shutdown-phase: 20s   #shutdown forefully after 20s of the signal from K8S
 
 # Thread Pool Tuning
 spring:
   task:
     execution:
       pool:
-        core-size: 10
-        max-size: 50
-        queue-capacity: 200
+        core-size: 10        #handles the background work(Business logic)[Min of of threads]
+        max-size: 50         #can grow upto 50 threads as per the tasks
+        queue-capacity: 200  #max no of tasks in queue before creating a new batch of threads
 
   data:
     mongodb:
-      auto-index-creation: true
-      connection-timeout: 5000
-      socket-timeout: 10000
+      auto-index-creation: true  #auto indexing will be created if we are using @Indexed annoation(SHOULD BE FALSE IN PROD AND INDEXING SHOULD BE HANDLED MANUALLY WHEN IN PROD)
+      connection-timeout: 5000   #wait for 5s before breaking the connection and creating a new connection
+      socket-timeout: 10000      #wait for 10s before breaking the socket connection(Used when we are performing any reading/writing operations with the DB)
 
 # Jackson Serialization
 jackson:
   serialization:
-    write-dates-as-timestamps: false
+    write-dates-as-timestamps: false   #always store date in string format
 
 # Eureka
 eureka:
   client:
-    register-with-eureka: true
-    fetch-registry: true
+    register-with-eureka: true   #able to register itself in EUREKA at particular service-url
+    fetch-registry: true  #able to fetch the registered service details
     service-url:
       defaultZone: ${EUREKA_SERVER:http://localhost:8761/eureka/}
-    registry-fetch-interval-seconds: 20
+    registry-fetch-interval-seconds: 30    #fetchs other service details for every 30s
   instance:
-    prefer-ip-address: true
-    lease-renewal-interval-in-seconds: 20
-    lease-expiration-duration-in-seconds: 40
+    prefer-ip-address: true    #prefer ip of an service with it port to register in EUREKA
+    lease-renewal-interval-in-seconds: 20   #for every 20s send an hearbeat to eureka server
+    lease-expiration-duration-in-seconds: 40  #wait for 40s to consider the service if down
 
 # Actuator
 management:
@@ -60,31 +60,31 @@ management:
     web:
       base-path: /actuator
       exposure:
-        include: health, info, metrics
+        include: health, info, metrics   #Only these actuator endpoints will be exposed over HTTP
   endpoint:
     health:
-      show-details: WHEN_AUTHORIZED
-      show-components: ALWAYS
+      show-details: WHEN_AUTHORIZED  #show the details of the service only for the AUTHROIZED users
+      show-components: ALWAYS   # Show component-level health (diskSpace, db, etc.) to everyone
   info:
     env:
-      enabled: true
+      enabled: true  #includes environment info under /actuator/info
     java:
-      enabled: true
+      enabled: true  #include java runtime details
     build:
-      enabled: true
+      enabled: true  # Include build info (from build.gradle or pom.xml)
 
-  metrics:
+  metrics:   # we can moniter this at http://localhost:{PORT}/actuator/metrics
     enable:
       all: true
     distribution:
       percentiles-histogram:
-        http.server.requests: true
+        http.server.requests: true   #stores all the requests latency
       percentiles:
-        http.server.requests: [0.5, 0.95, 0.99]
+        http.server.requests: [0.5, 0.95, 0.99]   #segrigates the request based on latency of the recorded requests(50% of request has latency of 100ms, 95% has 250ms anf 99% has 200ms)
 
   tracing:
     sampling:
-      probability: 1.0
+      probability: 1.0   #traces 100% requests (0.05 for prod)
 
 # Logging
 logging:
