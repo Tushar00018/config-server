@@ -9,7 +9,8 @@ spring:
 
   data:
     mongodb:
-      uri: ${MONGO_URI:mongodb://localhost:27017/booking}
+      uri: ${MONGO_URI}
+      database: ${DB_NAME}
 
 task:
   execution:
