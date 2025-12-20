@@ -1,0 +1,20 @@
+server:
+  port: 4040
+  servlet:
+    context-path: /application
+
+spring:
+  application:
+    name: application-service
+  elasticsearch:
+    uris: ${ELASTIC_URI}
+    api-key: ${ELASTIC_TOKEN}
+
+  data:
+    mongodb:
+      uri: ${MONGO_URI}
+      database: ${DB_NAME}
+
+task:
+  execution:
+    thread-name-prefix: application-exec-

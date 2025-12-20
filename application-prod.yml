@@ -32,7 +32,7 @@ spring:
 
   data:
     mongodb:
-      auto-index-creation: true  #auto indexing will be created if we are using @Indexed annoation(SHOULD BE FALSE IN PROD AND INDEXING SHOULD BE HANDLED MANUALLY WHEN IN PROD)
+      auto-index-creation: false  #auto indexing will be created if we are using @Indexed annoation(SHOULD BE FALSE IN PROD AND INDEXING SHOULD BE HANDLED MANUALLY WHEN IN PROD)
       connection-timeout: 5000   #wait for 5s before breaking the connection and creating a new connection
       socket-timeout: 10000      #wait for 10s before breaking the socket connection(Used when we are performing any reading/writing operations with the DB)
 

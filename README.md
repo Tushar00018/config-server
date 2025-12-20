@@ -1,2 +1,15 @@
 # config-server
 This service contains all the configuration(YML file) of an KALYAN-VEDIC Application
+
+set environment values
+MONGO_URI
+DB_NAME
+CONFIG_SERVER
+GIT_URI
+GIT_USERNAME
+GIT_TOKEN
+SECRET_KEY
+EXPIRATION_TIME
+REFRESH_TOKEN_EXPIRATION_TIME
+ELASTIC_URI
+ELASTIC_TOKEN
