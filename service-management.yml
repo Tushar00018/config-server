@@ -1,20 +1,24 @@
 server:
   port: 4040
   servlet:
-    context-path: /servicemgmt
+    context-path: /serviceMgmt
 
 spring:
   application:
     name: service-management
   elasticsearch:
     uris: ${ELASTIC_URI}
-    api-key: ${ELASTIC_TOKEN}
+    username: ${ELASTIC_USERNAME}
+    password: ${ELASTIC_PASSWORD}
 
   data:
+    elasticsearch:
+      repositories:
+        enabled: true
     mongodb:
       uri: ${MONGO_URI}
       database: ${DB_NAME}
 
 task:
   execution:
-    thread-name-prefix: servicemgmt-exec-
+    thread-name-prefix: serviceMgmt-exec-

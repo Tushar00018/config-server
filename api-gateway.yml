@@ -12,12 +12,16 @@ spring:
             - id: auth-service
               uri: lb://auth-service
               predicates:
-                - Path=/auth/**
+                - Path=/authService/**
+            - id: service-management
+              uri: lb://service-management
+              predicates:
+                - Path=/serviceMgmt/**
             - id: booking-service
               uri: lb://booking-service
               predicates:
-                - Path=/booking/**
+                - Path=/bookingService/**
             - id: notification-service
               uri: lb://notification-service
               predicates:
-                - Path=/notification/**
+                - Path=/notificationService/**
