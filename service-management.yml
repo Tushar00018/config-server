@@ -1,11 +1,11 @@
 server:
   port: 4040
   servlet:
-    context-path: /application
+    context-path: /servicemgmt
 
 spring:
   application:
-    name: application-service
+    name: service-management
   elasticsearch:
     uris: ${ELASTIC_URI}
     api-key: ${ELASTIC_TOKEN}
@@ -17,4 +17,4 @@ spring:
 
 task:
   execution:
-    thread-name-prefix: application-exec-
+    thread-name-prefix: servicemgmt-exec-
