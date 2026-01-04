@@ -60,7 +60,7 @@ management:
     web:
       base-path: /actuator
       exposure:
-        include: health, info, metrics   #Only these actuator endpoints will be exposed over HTTP
+        include: health, info, metrics, mappings #Only these actuator endpoints will be exposed over HTTP
   endpoint:
     health:
       show-details: WHEN_AUTHORIZED  #show the details of the service only for the AUTHROIZED users
