@@ -91,7 +91,12 @@ logging:
   level:
     root: INFO
     org.springframework.web: INFO
-    org.mongodb.driver: WARN
+    org.springframework.boot: INFO
+    org.springframework.data: DEBUG
+    org.mongodb.driver.protocol.command: DEBUG
+    org.apache.kafka.clients.producer: DEBUG
+    org.apache.kafka.clients.consumer: DEBUG
+    org.elasticsearch.client.RestClient: DEBUG
   pattern:
     console: '{"timestamp":"%d{yyyy-MM-dd HH:mm:ss}","level":"%p","thread":"%t","logger":"%c","message":"%m"}%n'
 
