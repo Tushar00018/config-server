@@ -90,7 +90,8 @@ management:
 logging:
   level:
     root: INFO
-    org.springframework.web: INFO
+    org.springframework.boot: INFO
+    org.springframework.data: INFO
     org.mongodb.driver: WARN
   pattern:
     console: '{"timestamp":"%d{yyyy-MM-dd HH:mm:ss}","level":"%p","thread":"%t","logger":"%c","message":"%m"}%n'
