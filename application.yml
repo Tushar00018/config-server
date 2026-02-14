@@ -3,14 +3,14 @@ server:
   servlet:
     session:
       timeout: 30m   #clears the session after 30m from when the user stop interactions
-  # compression:
-  #   enabled: true
-  #   min-response-size: 2048   #compress the response when the response size is more than 2048B for following responses
-  #   mime-types:
-  #     - text/html
-  #     - application/json
-  #     - application/xml
-  #     - text/plain
+    compression:
+      enabled: true
+      min-response-size: 2048   #compress the response when the response size is more than 2048B for following responses
+      mime-types:
+        - text/html
+        - application/json
+        - application/xml
+        - text/plain
 
   tomcat:
     threads:
