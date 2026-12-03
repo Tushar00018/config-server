@@ -60,7 +60,7 @@ management:
     web:
       base-path: /actuator
       exposure:
-        include: health, info, metrics, mappings #Only these actuator endpoints will be exposed over HTTP
+        include: health, info, prometheus, metrics, mappings #Only these actuator endpoints will be exposed over HTTP
   endpoint:
     health:
       show-details: WHEN_AUTHORIZED  #show the details of the service only for the AUTHROIZED users
@@ -92,11 +92,11 @@ logging:
     root: INFO
     org.springframework.web: INFO
     org.springframework.boot: INFO
-    org.springframework.data: DEBUG
-    org.mongodb.driver.protocol.command: DEBUG
+    org.springframework.data: INFO
+    org.mongodb.driver.protocol.command: INFO
     org.apache.kafka.clients.producer: INFO
     org.apache.kafka.clients.consumer: INFO
-    org.elasticsearch.client.RestClient: DEBUG
+    org.elasticsearch.client.RestClient: INFO
   pattern:
     console: '{"timestamp":"%d{yyyy-MM-dd HH:mm:ss}","level":"%p","thread":"%t","logger":"%c","message":"%m"}%n'
 
